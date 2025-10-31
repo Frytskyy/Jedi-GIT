@@ -10,7 +10,217 @@
 ║   May the Source be with you!                                 ║
 ╚═══════════════════════════════════════════════════════════════╝
 
-Complete Git server management for local VPN networks
+Jedi Git Master - VPN Git Server Management Suite
+==================================================
+
+A comprehensive Jedi utility for deploying and managing self-hosted Git servers 
+in VPN networks. This tool uses Star Wars humor and references because managing 
+enterprise Git infrastructure should be fun, not just another boring deployment 
+script. The Source is strong with this one!
+
+Look, after spending countless nights debugging Git hooks and fighting with 
+Docker networks, I figured... why not make it enjoyable? Besides, telling your 
+team "The Git Force is strong today" during standup meetings is way more fun 
+than "The servers are operational" :)
+
+Created by: Volodymyr Frytskyy (WhitemanV)
+Website: https://www.vladonai.com/about-resume
+GitHub: https://github.com/Frytskyy/Jedi-GIT
+
+Features:
+---------
+✅ Automated Gitea + PostgreSQL deployment in Docker containers
+✅ Complete VPN-aware Git server installation and configuration
+✅ Real-time security monitoring with activity tracking
+✅ Multi-channel notifications (Email, Telegram, local logs)
+✅ Automated backup system with retention policies
+✅ Encryption for sensitive credentials (because Sith Lords are everywhere)
+✅ Repository statistics and disk usage monitoring
+✅ Interactive CLI with colorful, user-friendly interface
+✅ Daemon mode for continuous monitoring
+✅ Comprehensive logging system with rotation
+✅ One-command installation and uninstallation
+✅ Service control (start/stop/restart) with status monitoring
+
+Star Wars Humor Notice:
+----------------------
+This application uses Star Wars references, Jedi/Sith terminology, and galactic 
+metaphors throughout the interface. This is purely for entertainment value and 
+to make DevOps work more engaging. No actual Force powers are required to 
+operate this software (though they'd certainly help during critical incidents)!
+
+Why Star Wars? Because configuring Git servers at 3 AM while battling Docker 
+networking issues feels like fighting the Empire... might as well have some fun 
+with it. Plus, "The Source will be with you, always" sounds infinitely cooler 
+than "Your Git repositories are properly configured" :)
+
+Use Cases:
+----------
+- Deploy private Git server in your VPN for secure team collaboration
+- Monitor Git activity across your network (because trust, but verify)
+- Get instant alerts when someone pushes code at 2 AM (we've all been there)
+- Manage backups without thinking about it (unlike your user's commit messages)
+- Run multiple Git instances for different projects or clients
+- Keep your source code safe from the dark side (aka public internet)
+
+License:
+--------
+MIT License with Attribution Requirement
+
+Copyright (c) 2025 Volodymyr Frytskyy (WhitemanV) (https://www.vladonai.com/about-resume)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+Attribution Requirement: Any use of this software, whether modified or unmodified,
+must include attribution to the original author and a link to 
+https://www.vladonai.com/about-resume
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Installation & Dependencies:
+----------------------------
+1. Install Python 3.6 or newer (if you're still on 2.7... seriously, what year is it?)
+   
+2. Install Docker and Docker Compose:
+   # Ubuntu/Debian (the civilized way):
+   sudo apt update && sudo apt install docker.io docker-compose
+   sudo systemctl enable docker
+   sudo systemctl start docker
+   
+   # CentOS/RHEL (for those who enjoy pain):
+   sudo yum install docker docker-compose
+   sudo systemctl enable docker
+   sudo systemctl start docker
+   
+   # Add your user to docker group (optional, but convenient):
+   sudo usermod -aG docker $USER
+   # Then logout and login again
+
+3. The script auto-installs Python dependencies, but you can pre-install them:
+   pip3 install colorama requests cryptography psutil docker
+   
+   Or if you get permission errors (we've all been there):
+   pip3 install --user colorama requests cryptography psutil docker
+
+4. Download and run the script:
+   wget https://raw.githubusercontent.com/Frytskyy/Jedi-Git/main/jedi_git_master.py
+   chmod +x jedi_git_master.py
+   sudo ./jedi_git_master.py
+
+5. First time? Just run the interactive menu:
+   sudo ./jedi_git_master.py
+   
+   Then select option [1] to install and follow the Force... err, prompts.
+
+Command Line Usage:
+-------------------
+# Interactive menu (recommended for Jedi Padawans):
+sudo ./jedi_git_master.py
+
+# Direct commands (for experienced Jedi Masters):
+sudo ./jedi_git_master.py install          # Deploy the Git server
+sudo ./jedi_git_master.py monitor          # Run security check once
+sudo ./jedi_git_master.py monitor --cron   # Silent mode for cron jobs
+sudo ./jedi_git_master.py backup           # Create backup now
+sudo ./jedi_git_master.py status           # Show system status
+sudo ./jedi_git_master.py uninstall        # Remove everything (may the Force forgive you)
+
+Setting Up Monitoring Daemon:
+------------------------------
+Add to root's crontab for automatic monitoring every 5 minutes:
+*/5 * * * * /usr/bin/python3 /path/to/jedi_git_master.py monitor --cron
+
+Or for real-time notifications, run it more frequently:
+*/1 * * * * /usr/bin/python3 /path/to/jedi_git_master.py monitor --cron
+
+Configuration Notes:
+--------------------
+- All configs stored in: /opt/jedi_git/config/
+- Data directory: /opt/jedi_git/data/
+- Backups: /opt/jedi_git/backups/
+- Logs: /opt/jedi_git/logs/
+- Default Git server IP: 192.168.100.9 (configure in first run)
+- HTTP port: 8080 (customizable)
+- SSH port: 2222 (because 22 is too mainstream)
+
+Security Features:
+------------------
+- All sensitive tokens encrypted with Fernet symmetric encryption
+- Secret key stored in /opt/jedi_git/config/.secret.key (chmod 600)
+- Monitors for suspicious activities: unauthorized logins, SSH key additions, 
+  unusual push/clone patterns
+- Alerts via multiple channels: local logs, email, Telegram
+- Activity tracking with IP addresses and timestamps
+- Failed login attempt detection (future feature - blame it on the Sith)
+
+Troubleshooting:
+----------------
+Q: "Docker isn't running!"
+A: sudo systemctl start docker (the Force requires activation)
+
+Q: "Can't connect to Git server!"
+A: Check firewall rules, verify VPN connection, ensure IP is correct
+
+Q: "Notifications not working!"
+A: Run option [8] Test Notifications from menu to diagnose
+
+Q: "Backup failed - no space!"
+A: The script checks free space automatically, but clean up old backups manually if needed
+
+Q: "Help! Everything is broken!"
+A: Come on! Ask your Jedi master for help...
+
+Contributing:
+-------------
+Found a bug? Have an idea? Want to add more Star Wars references? 
+Pull requests are welcome at: https://github.com/Frytskyy/Jedi-Git
+
+Please include:
+- Clear description of changes
+- Testing details (we don't deploy to production at 5 PM on Friday... usually)
+- At least one Star Wars pun (negotiable, but highly encouraged)
+
+Known Issues / TODO:
+--------------------
+- Windows support: Theoretically possible via WSL, but... do you really want to?
+- Multi-server deployment: Coming soon (manage multiple Git servers from one control panel)
+- Advanced security alerts: ML-based anomaly detection (because why not?)
+- Grafana integration: Pretty graphs make managers happy
+- User management CLI: Currently via Gitea web UI only
+- Backup encryption: Coming in next version... may be...
+- Repository migration tools: Import from GitHub/GitLab
+- Automated SSL/TLS with Let's Encrypt
+- Integration with other VPN managers: WireGuard, OpenVPN, etc.
+
+Credits & Thanks:
+-----------------
+- Gitea team for an excellent self-hosted Git solution
+- George Lucas for creating the Star Wars universe (and giving us endless puns)
+- PostgreSQL team for a database that actually works
+- Docker for making deployment not completely terrible
+- My team for tolerating all the Star Wars references in production logs
+- Coffee, for obvious reasons
+
+Final Words:
+------------
+Remember: "Do or do not. There is no try" - Master Yoda
+But also: "Always commit before you pull" - Master DevOps
+
+May the Source be with you! 🌟
 """
 
 import sys
